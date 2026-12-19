@@ -12,7 +12,7 @@ function insert(template, slot, content) {
 // Build one offline-friendly page. No requests to video providers until a link is opened.
 const weekly = insert(read('src/weekly.js'), 'HOME', read('src/home.js'))
 let js = insert(read('src/app.js'), 'WEEKLY', weekly)
-for (const name of ['library', 'training']) js = insert(js, name, loadData(name))
+for (const name of ['library', 'training', 'versions']) js = insert(js, name, loadData(name))
 new Function(js)
 const styled = insert(read('src/page.html'), 'STYLES', read('src/style.css'))
 const html = insert(styled, 'APP', js)
